@@ -21,11 +21,15 @@ Reference: https://python.swaroopch.com/basics.html
 To declare a new variable in Python, the syntax is simply `<identifier> = <value>`. For example `x = 3` defines a new variable x and sets it's value to 3. There are no special keywords required to declare a variable. Variables can also be re-assigned to a new value of any type.
 <br/>Reference: https://realpython.com/python-variables/
 
-### Arithmetic
-The basic arithmetic operators are: `+`, `-`, `*`, `/`, `//`, `%`. If either operand is a float, the result will be a float. For `/` even if both numbers are integers, the result will be a float. `//` and `%` perform integer division and modulus respectively, but the result will still be a float if either operand is a float. This is important to remember when using expressions to calculate array indexes, because floats like `1.0` cannot be used as an array index and must be converted to an integer.
-<br/>Reference: https://docs.python.org/3/reference/expressions.html
-
 ## Supported Paradigms
+Python supports object oriented programming and functional programming.
+
+### Object Oriented Programming
+
+
+### Functional Programming
+In Python, functions can be passed as arguments to other functions just like any other value or variable. Then they can be called within the other function. In addition, functions that can return a value in one statement can be written as lambda functions.
+<br/>Example: `lambda x, y: x + y`. This function can be directly passed to a function or stored in a variable. It returns the value of the statement `x + y`
 
 ## Data Structures and Libraries
 The most import data types to know in Python are: str, int, float, list, tuple, range, dict, set, bool, and NoneType
@@ -38,6 +42,23 @@ Lists can also be declared using list comprehension, which can serve as a substi
 `powers_of_two = [x**2 for x in range(10)]` creates a list with the first 10 powers of 2. Filtering of values can be performed by adding an if statement to the comprehension. `even_numbers = [x for x in range(10) if x % 2 == 0]` will create a list with even numbers up to 10.
 <br>Reference: https://realpython.com/list-comprehension-python/
 #### Iterating over lists
-
+Python's for...in loop allows iterating over each element in a list by values. If you need access to the element and it's index, python provides the enumerate method.
+Examples:
+```
+for data_point in _list:
+  print(data_point)
+for index, data_point in enumerate(_list):
+  print(index)
+  print(data_point)
+```
+<br/>Reference: https://realpython.com/python-enumerate/
 
 ## Under-the-hood
+
+### Arithmetic
+The basic arithmetic operators are: `+`, `-`, `*`, `/`, `//`, `%`. If either operand is a float, the result will be a float. For `/` even if both numbers are integers, the result will be a float. `//` and `%` perform integer division and modulus respectively, but the result will still be a float if either operand is a float. This is important to remember when using expressions to calculate array indexes, because floats like `1.0` cannot be used as an array index and must be converted to an integer.
+<br/>Reference: https://docs.python.org/3/reference/expressions.html
+
+### Equality checking
+In some other languages the == operator checks that two objects occupy the same space in memory. Or for some simple objects like strings and 
+<br/>Reference: https://www.pythonmorsels.com/equality-vs-identity/
