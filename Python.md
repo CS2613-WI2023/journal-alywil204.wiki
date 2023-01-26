@@ -15,24 +15,23 @@ will print out
 4
 done
 ```
+This enforces readable code, and it saves the programmer from having to remember where to add braces to end a block as they would in other languages.
 Reference: https://python.swaroopch.com/basics.html
 
 ### Variables
-To declare a new variable in Python, the syntax is simply `<identifier> = <value>`. For example `x = 3` defines a new variable x and sets it's value to 3. There are no special keywords required to declare a variable. Variables can also be re-assigned to a new value of any type.
+To declare a new variable in Python, the syntax is simply `<identifier> = <value>`. For example `x = 3` defines a new variable x and sets it's value to 3. There are no special keywords required to declare a variable. Variables can also be re-assigned to a new value of any type. This allows programmers to write code more quickly, but can also make it less obvious what is stored in each variable, or what the types of function arguments should be when reading python code.
 <br/>Reference: https://realpython.com/python-variables/
 
 ## Supported Paradigms
 Python supports object oriented programming and functional programming.
 
-### Object Oriented Programming
-
-
 ### Functional Programming
 In Python, functions can be passed as arguments to other functions just like any other value or variable. Then they can be called within the other function. In addition, functions that can return a value in one statement can be written as lambda functions.
 <br/>Example: `lambda x, y: x + y`. This function can be directly passed to a function or stored in a variable. It returns the value of the statement `x + y`
+<br/>Reference: https://www.codecademy.com/article/functional-programming-in-python
 
 ## Data Structures and Libraries
-The most import data types to know in Python are: str, int, float, list, tuple, range, dict, set, bool, and NoneType
+The basic data types to know in Python are: str, int, float, list, tuple, range, dict, set, bool, and NoneType
 <br/>Reference: https://www.w3schools.com/python/python_datatypes.asp
 
 ### List
@@ -60,5 +59,5 @@ The basic arithmetic operators are: `+`, `-`, `*`, `/`, `//`, `%`. If either ope
 <br/>Reference: https://docs.python.org/3/reference/expressions.html
 
 ### Equality checking
-In some other languages the == operator checks that two objects occupy the same space in memory. Or for some simple objects like strings and 
+In some other languages the == operator checks that two objects occupy the same space in memory. In python == is implemented by objects to check if they represent equivalent values. For example `[4, 10, 16] == [4, 10, 16]` will be true where it might not be in other languages. The is operator allows for checking whether two objects actually occupy the same space in memory. This makes checking if two lists or dictionaries hold equal values much easier in python than it would be in other languages, and it still provides a way to check that two objects are actually same object if needed.
 <br/>Reference: https://www.pythonmorsels.com/equality-vs-identity/
