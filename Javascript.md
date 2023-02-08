@@ -20,11 +20,13 @@ Until greater is assigned a value, it's value is `undefined`
 <br/>Reference: https://javascript.info/types
 
 ### Semi-colons
-
+Semicolons are not required in javascript, however it is highly recommended to use them, as you may cause unintended behaviour or bugs if you forget a semi-colon where one is needed. Thus semi-colons should always be used to end statements in javascript.
+<br/>Reference: https://eloquentjavascript.net/02_program_structure.html
 
 ## Supported Paradigms
 
 ### Asynchronous Programming
+Javascript supports asynchronous programming out of the box with Promises and async/await. 
 
 ### Object oriented programming
 
@@ -34,4 +36,11 @@ Until greater is assigned a value, it's value is `undefined`
 
 ## Under-the-hood
 
-### Objects in Javascript
+### Object inheritance in Javascript
+
+Javscript handles object inheritance by having a hidden prototype property on each object. When you access an object's properties using the dot operator, if a property does not exist on the object itself, javascript tries to find the property in the prototype. If it's not found javascript will keep moving up the prototype chain until it finds the property. It is possible to get and set an object's prototype. 
+<br/>Reference: https://javascript.info/prototype-inheritance
+Javascript will also automatically set the prototype when the new operator is used, if the constructor function has a prototype property. Every function automatically has a prototype property, which is an object containing the property 'constructor' with a pointer back to the function.
+<br/>Reference: https://javascript.info/function-prototype
+All objects created in javascript get a default prototype assigned. This is where toString() and other methods come from. If you create a new prototype for an object an assign it, that prototype will have Object.prototype as it's prototype. Therefore these basic object methods will always be available in any object.
+<br/>Reference: https://javascript.info/native-prototypes
