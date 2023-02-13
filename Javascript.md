@@ -13,15 +13,14 @@ if (1 > 2) {
 }
 ```
 Until greater is assigned a value, it's value is `undefined`
-<br/>Reference: https://www.w3schools.com/js/js_variables.asp
-
+<br/>Reference: [W3Schools](https://www.w3schools.com/js/js_variables.asp)
 ### Undefined vs Null
 `undefined` and `null` are two special values in Javascript. null is used when we would like to set a variable to have no value, and undefined is a default value for variables that have not been assigned yet. We generally do not set variables to undefined.
-<br/>Reference: https://javascript.info/types
+<br/>Reference: [Javascript.info: Types](https://javascript.info/types)
 
 ### Semi-colons
 Semicolons are not required in javascript, however it is highly recommended to use them, as you may cause unintended behaviour or bugs if you forget a semi-colon where one is needed. Thus semi-colons should always be used to end statements in javascript.
-<br/>Reference: https://eloquentjavascript.net/02_program_structure.html
+<br/>Reference: [Eloquent Javascript: Chapter 2](https://eloquentjavascript.net/02_program_structure.html)
 
 ## Supported Paradigms
 
@@ -39,12 +38,11 @@ Javascript supports asynchronous programming out of the box with Promises and as
 ### Object inheritance in Javascript
 
 <p>Javscript handles object inheritance by having a hidden prototype property on each object. When you access an object's properties using the dot operator, if a property does not exist on the object itself, javascript tries to find the property in the prototype. If it's not found javascript will keep moving up the prototype chain until it finds the property. It is possible to get and set an object's prototype. 
-<br/>Reference: https://javascript.info/prototype-inheritance</p>
+<br/>Reference: [Javascript.info: Prototype Inheritance](https://javascript.info/prototype-inheritance)</p>
 <p>Javascript will also automatically set the prototype when the new operator is used, if the constructor function has a prototype property. Every function automatically has a prototype property, which is an object containing the property 'constructor' with a pointer back to the function.
-<br/>Reference: https://javascript.info/function-prototype</p>
+<br/>Reference: [Javascript.info: Function Prototypes](https://javascript.info/function-prototype)</p>
 <p>All objects created in javascript get a default prototype assigned. This is where toString() and other methods come from. If you create a new prototype for an object an assign it, that prototype will have Object.prototype as it's prototype. Therefore these basic object methods will always be available in any object.
-<br/>Reference: [https://javascript.info/native-prototypes](https://javascript.info/native-prototypes)</p>
+<br/>Reference: [Javascript.info: Native prototypes](https://javascript.info/native-prototypes)</p>
 <p>
-![Example of the prototype chain of a rabbit object which inherits from an animal object. The prototype chain goes from rabbit to animal to Object.prototype to null, because Object.prototype does not have a prototype. ](https://user-images.githubusercontent.com/10000383/218460263-38fe263c-f343-4eef-8c9d-7122a9892fd8.png)
-
-<br/>Reference: https://javascript.info/prototype-inheritance. The prototype chain of a rabbit class. This shows that if rabbit's prototype is set to the animal objects, the prototype chain looks like this. We can call `rabbit.eats` and will call eats in `animal` with `this` set to `rabbit`. If we call `rabbit.toString()`, it calls the `Object.toString()`, and provides `this` set to rabbit.</p>
+![Example of the prototype chain of a rabbit object which inherits from an animal object. The prototype chain goes from rabbit to animal to Object.prototype to null, because Object.prototype does not have a prototype. ](/images/prototypes-javascript-info.png)
+<br/>Reference: [Javascript.info: Prototype inheritance](https://javascript.info/prototype-inheritance). The prototype chain of a rabbit class. This shows that if rabbit's prototype is set to the animal objects, the prototype chain looks like this. We can call `rabbit.eats` and will call eats in `animal` with `this` set to `rabbit`. If we call `rabbit.toString()`, it calls the `Object.toString()`, and provides `this` set to rabbit.</p>
