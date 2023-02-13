@@ -43,4 +43,8 @@ Javascript supports asynchronous programming out of the box with Promises and as
 <p>Javascript will also automatically set the prototype when the new operator is used, if the constructor function has a prototype property. Every function automatically has a prototype property, which is an object containing the property 'constructor' with a pointer back to the function.
 <br/>Reference: https://javascript.info/function-prototype</p>
 <p>All objects created in javascript get a default prototype assigned. This is where toString() and other methods come from. If you create a new prototype for an object an assign it, that prototype will have Object.prototype as it's prototype. Therefore these basic object methods will always be available in any object.
-<br/>Reference: https://javascript.info/native-prototypes</p>
+<br/>Reference: [https://javascript.info/native-prototypes](https://javascript.info/native-prototypes)</p>
+<p>
+![Example of the prototype chain of a rabbit object which inherits from an animal object. The prototype chain goes from rabbit to animal to Object.prototype to null, because Object.prototype does not have a prototype. ](https://user-images.githubusercontent.com/10000383/218460263-38fe263c-f343-4eef-8c9d-7122a9892fd8.png)
+
+<br/>Reference: https://javascript.info/prototype-inheritance. The prototype chain of a rabbit class. This shows that if rabbit's prototype is set to the animal objects, the prototype chain looks like this. We can call `rabbit.eats` and will call eats in `animal` with `this` set to `rabbit`. If we call `rabbit.toString()`, it calls the `Object.toString()`, and provides `this` set to rabbit.</p>
