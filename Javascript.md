@@ -52,8 +52,22 @@ Javascript supports asynchronous programming out of the box with Promises and as
 ### Reading files
 The Node.js file system module provides access to a server's local file system. The fs module provides function for reading files synchronously or asynchronously. Normally we would want to read files asynchronously to avoid blocking execution of other threads in a web server, however synchronous processing can be used for reading small files on startup. Examples:
 ```javascript
+const fs = require('fs');
+const file = fs.readFileSync('file.txt', 'utf-8');
+// file is equal to a string holding the text from the file
+```
+```javascript
+fs.readFile('file.txt', 'utf-8', (err, data) => {
+  if (err) {
+    /* handle error */
+    return;
+  }
+  /* data is equal to a string holding the text from the file */
+});
+// The program continues sequentially while the file is read in the background
 ```
 <br/>Reference: [hey(node): Read/Write JSON Files with Node.js](https://heynode.com/tutorial/readwrite-json-files-nodejs/)
+<br/>Reference: [Node.js Documentation](https://nodejs.org/api/fs.html)
 
 ## Under-the-hood
 
