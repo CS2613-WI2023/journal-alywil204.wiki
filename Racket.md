@@ -1,0 +1,7 @@
+## Under the hood
+
+### Pairs and Lists
+Racket has a data type called a pair, and lists are actually pairs where the first item in the pair is a value and the second item in the pair is a list. Lists can be null, so a list can have only one value, or no values. [[1]](https://docs.racket-lang.org/guide/pairs.html) This helps to ensure that tail recursion, which we will talk about next, is well optimised in Racket as a feature of the language. [[2]](https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html?q=tail%20recursion#%28part._tail-recursion%29) However, accessing specific list elements will be slower, as Racket must traverse the list to find the element you are looking for. [[3]](https://beautifulracket.com/explainer/lists.html#random-access) The best way to recurse over a list would be using the `first` and `rest` methods, that is, doing an operation with the first element of a list and then calling the recursive function on the rest of the list. [[4 (Section 2.3.2)]](https://docs.racket-lang.org/guide/Lists__Iteration__and_Recursion.html)
+
+### Tail recursion
+The gist of tail recursion is that in a tail recursive function, the return value of the recursive call does not need to have any further operations performed on it. Therefore, when we call the recursive function, we do not need to keep the current function execution's state on the stack, because we can just directly return the result of the recursion. [[5]](https://beautifulracket.com/explainer/recursion.html#tail-recursion)
