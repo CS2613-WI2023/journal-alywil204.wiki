@@ -39,6 +39,7 @@ All statements run in an environment (in a script or in the console) will print 
 
 ### Plotting
 
+
 ### Generated code
 
 The MATLAB editor provides helpful windows for importing data, plotting, and more. These windows can often generate code to reproduce their result, improving programmer productivity by allowing you to click just a few buttons and add several lines of code to import a file into your program. The file import tool can handle cleaning rows with unreadable data, changing the delimiters for csv files, naming variables in tables, and more. 
@@ -107,7 +108,7 @@ A table is similar to a spreadsheet. This is a 2-D matrix of data with named col
 ### Cell Arrays
 
 If you need to store objects or mismatched types of variables, a cell array can be used. A cell array can be created similarly to a matrix, only using curly braces instead.
-
+<br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/cell_array.png]]
 <br/>To pre-allocate an empty cell array, use `cell(dim1size, dim2size ...)`. It is often better to do this than setting new cell indexes dynamically as MATLAB will have to allocate new space each time, and will give a warning.
 <br/>These arrays are indexed in the same way as tables. Parentheses select subsets of the array, while curly braces return a matrix of values from the array.
 
