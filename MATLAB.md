@@ -1,12 +1,14 @@
 ## Syntax and Semantics
 
 ### Basics
+
 To add comments in MATLAB, use a `%`.
 In the MATLAB editor `%%` denotes a "section break" which breaks up your code visually and the editor allows you to run sections one at a time.
 
 ### Plotting
 
 ### Generated code
+
 The MATLAB editor provides helpful windows for importing data, plotting, and more. These windows can often generate code to reproduce their result, improving programmer productivity by allowing you to click just a few buttons and add several lines of code to import a file into your program. The file import tool can handle cleaning rows with unreadable data, changing the delimiters for csv files, naming variables in tables, and more. 
 All this is to say that for operations like importing matrices or tables from files, at least for simple use cases, the programmer does not need to remember syntax and semantics for reading files, as it is often easier to generate the code than write it.
 
@@ -24,6 +26,7 @@ Representing data:
 There are many ways to represent lists and multidimensional data in MATLAB. Under the hood, everything is a multi-dimensional array. The objects we typically work with are matrixes, cell arrays, and tables.
 
 ### Matrix
+
 A matrix can be used to represent 2-D data or vectors, but must always be worked with as if it were 2-D. This can be a point of confusion when learning MATLAB. You must remember when using "size" that your matrix is always 2-D, so the result of size will be an array instead of a single value.
 To create a matrix, use the following syntax:
 ```matlab
@@ -55,10 +58,11 @@ A(3)
 ```
 This works whether the vector is a row vector or a column vector.
 We mentioned the `size` method above. `size(A)` gives a vector of sizes of a matrix `A`. This is where you need to remember that if you have a column vector the size will be [n 1] and if you have a row vector the size will be [1 n].
-[Reference](https://www.mathworks.com/help/matlab/learn_matlab/array-indexing.html)
+<br/>[MATLAB Documentation](https://www.mathworks.com/help/matlab/learn_matlab/array-indexing.html)
 
 ### Table
-A table is similar to a spreadsheet. This is a 2-D matrix of data with named columns. Tables can be used to create subtables. The `readtable` function allows the programmer to import data from a csv or spreadsheet file. A table printed to the console looks like this:
+
+A table is similar to a spreadsheet. This is a 2-D matrix of data with named columns. Tables can be used to create subtables. The `readtable` function allows the programmer to import data from a csv or spreadsheet file. I would recommend reading in data from a file using MATLAB's import feature to generate the code. A table printed to the console looks like this:
 <br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/Table.png]]
 <br/>To create a subtable or select rows, use parentheses:
 <br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/subtable.png]]
@@ -67,15 +71,25 @@ A table is similar to a spreadsheet. This is a 2-D matrix of data with named col
 <br/>And finally, to access one column as a column vector, you can use the . (dot) operator with the name of the column:
 <br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/tablecolumn.png]]
 
+<br/><br/>[MATLAB Documentation](https://www.mathworks.com/help/matlab/matlab_prog/access-data-in-a-table.html)
+
 ### Cell Arrays
-If you need to store objects or mismatched types of variables, a cell array can be used.
+
+If you need to store objects or mismatched types of variables, a cell array can be used. A cell array can be created similarly to a matrix, just using curly braces instead.
 
 ### Toolboxes
+
 Toolboxes provide extensions to MATLAB. For example, the Curve Fitting Toolbox. This toolbox can import data, and fit curves to the data using a multitude of regression algorithms. Then, it can generate code to reproduce a plot of the result so you can easily reproduce your result later, or run the code on different data sets.
 
 ## Under the Hood
 
+MATLAB is a scripting language, so when variables are created using the = operator, whether through the console or by running a script in the MATLAB editor, the variable is added to the "workspace". So, all scripts run in the environment have access to the same variables through the workspace. For example, when a file is read and loaded into a variable, all scripts you have open can access the contents of the file through that variable. To clear the workspace, the `clear` command will be used. This will delete all variables. The workspace can also be saved using the `save(filename)` method. While it would likely be ideal to have save the script that generated the workspace data so that you can see where it came from and make changes if you find a bug later, if that type of insight into your data is not necessary, `load(filename)` can be used in a script to load the variables saved in a file from a previous session back into the program and continue from where you left off.
+<br/>[javaTpoint](https://www.javatpoint.com/workspace-variables-and-functions-in-matlab)
+<br/>[MATLAB Documentation](https://www.mathworks.com/help/matlab/ref/save.html)
+
 ### Workspaces
 
 ## Overall Impressions
-An editor which can generate code is a huge boost to productivity for reading files and plotting data. MATLAB is designed for the use case of working with matrices, making it an optimal language for working with mathematical data. No extra libraries need to be imported to plot data as would be necessary in other languages.
+
+An editor which can generate code is a huge boost to productivity for reading files and plotting data. MATLAB is designed for the use case of working with matrices, making it an optimal language for working with mathematical data. No extra libraries need to be imported to plot data as would be necessary in other languages. The workspace save/load feature could be incredibly useful, although I believe that most of the time if you have a created a table by cleaning and manipulating some data, you want to have a script to recreate that table from the original data rather than simply save the table to a workspace file and reloading it later, as then you would lose the information about the process that you used to create the cleaned table.
+The object oriented features feel clunky and overly complicated, so I would recommend MATLAB mostly for scripting mathematical and matrix operations, and using other languages if you need a heavily object oriented program.
