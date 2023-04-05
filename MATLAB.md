@@ -108,17 +108,20 @@ A table is similar to a spreadsheet. This is a 2-D matrix of data with named col
 
 If you need to store objects or mismatched types of variables, a cell array can be used. A cell array can be created similarly to a matrix, only using curly braces instead.
 
+<br/>To pre-allocate an empty cell array, use `cell(dim1size, dim2size ...)`. It is often better to do this than setting new cell indexes dynamically as MATLAB will have to allocate new space each time, and will give a warning.
+<br/>These arrays are indexed in the same way as tables. Parentheses select subsets of the array, while curly braces return a matrix of values from the array.
+
 ### Toolboxes
 
 Toolboxes provide extensions to MATLAB. For example, the Curve Fitting Toolbox. This toolbox can import data, and fit curves to the data using a multitude of regression algorithms. Then, it can generate code to reproduce a plot of the result so you can easily reproduce your result later, or run the code on different data sets.
 
 ## Under the Hood
 
+### Workspaces
+
 MATLAB is a scripting language, so when variables are created using the = operator, whether through the console or by running a script in the MATLAB editor, the variable is added to the "workspace". So, all scripts run in the environment have access to the same variables through the workspace. For example, when a file is read and loaded into a variable, all scripts you have open can access the contents of the file through that variable. To clear the workspace, the `clear` command will be used. This will delete all variables. The workspace can also be saved using the `save(filename)` method. While it would likely be ideal to have save the script that generated the workspace data so that you can see where it came from and make changes if you find a bug later, if that type of insight into your data is not necessary, `load(filename)` can be used in a script to load the variables saved in a file from a previous session back into the program and continue from where you left off.
 <br/>[javaTpoint](https://www.javatpoint.com/workspace-variables-and-functions-in-matlab)
 <br/>[MATLAB Documentation](https://www.mathworks.com/help/matlab/ref/save.html)
-
-### Workspaces
 
 ## Overall Impressions
 
