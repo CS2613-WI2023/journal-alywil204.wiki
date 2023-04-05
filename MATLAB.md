@@ -57,8 +57,18 @@ This works whether the vector is a row vector or a column vector.
 We mentioned the `size` method above. `size(A)` gives a vector of sizes of a matrix `A`. This is where you need to remember that if you have a column vector the size will be [n 1] and if you have a row vector the size will be [1 n].
 [Reference](https://www.mathworks.com/help/matlab/learn_matlab/array-indexing.html)
 
-## Table
+### Table
+A table is similar to a spreadsheet. This is a 2-D matrix of data with named columns. Tables can be used to create subtables. The `readtable` function allows the programmer to import data from a csv or spreadsheet file. A table printed to the console looks like this:
+<br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/Table.png]]
+<br/>To create a subtable or select rows, use parentheses:
+<br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/subtable.png]]
+<br/>To select just data as a matrix, use curly braces, as if indexing into a cell array (discussed in the next section):
+<br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/tabledata.png]]
+<br/>And finally, to access one column as a column vector, you can use the . (dot) operator with the name of the column:
+<br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/tablecolumn.png]]
 
+### Cell Arrays
+If you need to store objects or mismatched types of variables, a cell array can be used.
 
 ### Toolboxes
 Toolboxes provide extensions to MATLAB. For example, the Curve Fitting Toolbox. This toolbox can import data, and fit curves to the data using a multitude of regression algorithms. Then, it can generate code to reproduce a plot of the result so you can easily reproduce your result later, or run the code on different data sets.
