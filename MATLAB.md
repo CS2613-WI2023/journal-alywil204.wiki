@@ -2,8 +2,40 @@
 
 ### Basics
 
+#### Comments
+
 To add comments in MATLAB, use a `%`.
 In the MATLAB editor `%%` denotes a "section break" which breaks up your code visually and the editor allows you to run sections one at a time.
+
+#### Variables
+
+Variables do not need to be declared. To assign a variable in the workspace, simply use `variable_name = <value>`.
+
+#### Functions
+
+MATLAB has two options for calling functions, function syntax and command syntax. Function syntax is the same as most other popular languages, where adding parentheses after the function name indicates calling the function, and variables can be passed withing the parentheses:
+```matlab
+x = abs(-4)
+```
+When a function returns multiple values, brackets can be used to save all the values to variables.
+```matlab
+[x, y] = function_that_returns_a_point();
+```
+In some languages, if we wrote `x = function_that_returns_a_point()`, `x` would be set to an array with two variables, however in matlab, `x` will be set to the first returned value, and all further values returned by the function will be discarded.
+<br/>In command syntax, parentheses are not necessary, however all arguments will be interpreted as strings. For example
+```matlab
+save filname.txt
+```
+is equivalent to
+```matlab
+save("filename.txt")
+```
+Therefore command syntax can only be used when a function only takes string arguments. In addition, the function will not return a value. Instead it will set the `ans` variable in the workspace.
+<br/>[MATLAB Documentation](https://www.mathworks.com/help/matlab/matlab_prog/command-vs-function-syntax.html)
+
+#### Semi-colons
+
+All statements run in an environment (in a script or in the console) will print their output to the console, unless a semi-colon is appended to the end of the statement.
 
 ### Plotting
 
@@ -70,12 +102,11 @@ A table is similar to a spreadsheet. This is a 2-D matrix of data with named col
 <br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/tabledata.png]]
 <br/>And finally, to access one column as a column vector, you can use the . (dot) operator with the name of the column:
 <br/>[[https://github.com/CS2613-WI2023/journal-alywil204/blob/main/images/tablecolumn.png]]
-
-<br/><br/>[MATLAB Documentation](https://www.mathworks.com/help/matlab/matlab_prog/access-data-in-a-table.html)
+<br/>[MATLAB Documentation](https://www.mathworks.com/help/matlab/matlab_prog/access-data-in-a-table.html)
 
 ### Cell Arrays
 
-If you need to store objects or mismatched types of variables, a cell array can be used. A cell array can be created similarly to a matrix, just using curly braces instead.
+If you need to store objects or mismatched types of variables, a cell array can be used. A cell array can be created similarly to a matrix, only using curly braces instead.
 
 ### Toolboxes
 
