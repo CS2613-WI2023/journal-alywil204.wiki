@@ -73,11 +73,25 @@ All this is to say that for operations like importing matrices or tables from fi
 
 ## Supported Paradigms
 
-### Types
+MATLAB passes data to functions by reference instead of by value, so that functions do not modify the workspace. Therefore, functions in MATLAB will be pure functions without side effects.
+[MATLAB Documentation](https://www.mathworks.com/help/matlab/matlab_prog/avoid-unnecessary-copies-of-data.html)
 
-### Functions
+### Object Oriented Concepts
 
-### Object-Orientedness
+MATLAB supports object oriented programming. Classes can be defined with "properties", MATLAB's name for class variables, and methods, which are the functions the objects can execute. Constant properties can be defined, while normally MATLAB does not support constant variables, so this is a useful function of classes. Methods and properties can be public, protected, or private, similarly to Java's definition of these. MATLAB also shares Java's definition of static, that is functions that can be executed by referencing a class without instantiating an object of the class. Abstract methods can be defined, as well as abstract properties, whereas there is no equivalent to abstract properties in Java. Also unlike Java, MATLAB does support multiple inheritance, so a class can inherit from multiple different superclasses.
+
+Summary:
+| Java | MATLAB |
+|---|---|
+| Public, Protected, Private methods and fields | ✅ |
+| Final | Sealed |
+| Abstract Methods | ✅ |
+| ❌ | Abstract Properties |
+| Inheritance | ✅ |
+| ❌ | Multiple Inheritance |
+| Static methods and fields | ✅ |
+
+[Kevin Murphy - MATLAB OOP Basics](https://www.cs.ubc.ca/~murphyk/Software/matlabTutorial/html/objectOriented.html)
 
 ## Data Structures and Libraries
 
