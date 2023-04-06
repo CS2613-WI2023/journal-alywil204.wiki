@@ -37,8 +37,34 @@ Therefore command syntax can only be used when a function only takes string argu
 
 All statements run in an environment (in a script or in the console) will print their output to the console, unless a semi-colon is appended to the end of the statement.
 
-### Plotting
+### Basic Plotting
 
+To plot a graph in matlab, we can use several `plot` functions.
+```matlab
+plot(X, Y, '-.b') % for X, Y data vectors. 
+% The third argument is a line specification, which tells matlab the type of line, marker, and color to use.
+scatter(X, Y)
+pie(X)
+```
+To plot multiple data series on the same graph, use the `hold on` command after plotting the first. You can plot multiple series, then use `hold off` when you are done.
+MATLAB provides many functions for changing attributes of the graph like labels and title.
+```matlab
+xlabel("X Axis")
+ylabel("Y Axis")
+title("Title")
+```
+A legend can be specified, which will label the data in the order they were added to the graph.
+```matlab
+legend(["Series 1", "Series 2", "Series 3"])
+```
+
+Use the `figure` command to start drawing on a new figure. The figure number can be specified in a function call `figure(n)` if you want to overwrite an existing figure or you want a particular number.
+
+To plot multiple charts on the same figure, use the `tiledlayout(dim1, dim2)` function. Use  the `nexttile` command before drawing the first plot. After that, `nextile` will switch to the next tile.
+<br/>[MATLAB Documentation - hold](https://www.mathworks.com/help/matlab/ref/hold.html#d124e676600)
+<br/>[MATLAB Documentation - Types of Plots](https://www.mathworks.com/help/matlab/creating_plots/types-of-matlab-plots.html)
+<br/>[MATLAB Documentation - figure](https://www.mathworks.com/help/matlab/ref/figure.html)
+<br/>[MATLAB Documentation - Multiple plots on a figure](https://www.mathworks.com/help/mathttps://www.mathworks.com/help/matlab/ref/figure.html/creating_plots/combine-multiple-plots.html)
 
 ### Generated code
 
@@ -127,4 +153,4 @@ MATLAB is a scripting language, so when variables are created using the = operat
 ## Overall Impressions
 
 An editor which can generate code is a huge boost to productivity for reading files and plotting data. MATLAB is designed for the use case of working with matrices, making it an optimal language for working with mathematical data. No extra libraries need to be imported to plot data as would be necessary in other languages. The workspace save/load feature could be incredibly useful, although I believe that most of the time if you have a created a table by cleaning and manipulating some data, you want to have a script to recreate that table from the original data rather than simply save the table to a workspace file and reloading it later, as then you would lose the information about the process that you used to create the cleaned table.
-The object oriented features feel clunky and overly complicated, so I would recommend MATLAB mostly for scripting mathematical and matrix operations, and using other languages if you need a heavily object oriented program.
+The object oriented features feel clunky not well optimized for ease-of-use, so I would recommend MATLAB mostly for scripting mathematical and matrix operations, and using other languages if you need a heavily object oriented program.
